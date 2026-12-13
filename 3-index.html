@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f3a">
+<meta name="description" content="المكتب — سجل تسليماتك ونسخها في مكان واحد">
+<title>المكتب</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<style>
+  :root{--navy:#0b1f3a;--navy2:#14406b;--gold:#c9a227;--ink:#101f2e;--muted:#6b7a8c;--bg:#eef2f7;--card:#fff;--ok:#1f7a4d;--warn:#b3261e;--line:#dde5ee}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{font-family:"Noto Kufi Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.7;padding-bottom:88px}
+  header{background:linear-gradient(140deg,var(--navy),var(--navy2));color:#fff;padding:18px;border-bottom:3px solid var(--gold)}
+  header .brand{display:flex;align-items:center;gap:12px}
+  header .logo{width:38px;height:38px;border-radius:11px;background:var(--gold);display:grid;place-items:center;font-weight:800;color:var(--navy);font-size:19px;flex:0 0 auto}
+  header .txt{flex:1;text-align:right;min-width:0}
+  header h1{margin:0;font-size:20px;font-weight:800}
+  header p{margin:4px 0 0;font-size:12.5px;color:#c8d6e8}
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .card{background:var(--card);border-radius:16px;padding:15px;margin-top:13px;box-shadow:0 1px 2px rgba(16,31,46,.06),0 6px 18px rgba(16,31,46,.05);border:1px solid var(--line)}
+  .card h2{margin:0 0 11px;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .card h2::before{content:"";width:4px;height:17px;border-radius:3px;background:var(--gold)}
+  label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+  input,select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px;font-family:inherit;font-size:15px;color:var(--ink);background:#fbfcfe}
+  input:focus,select:focus{outline:none;border-color:var(--gold);background:#fff}
+  input[type=url]{direction:ltr;text-align:left;font-size:13.5px}
+  input[type=date]{direction:ltr;text-align:right;font-size:14px}
+  .row{display:flex;gap:9px;margin-top:12px}
+  .btn{flex:1;border-radius:12px;padding:13px 10px;font-size:14.5px;font-weight:800;border:0;font-family:inherit;cursor:pointer}
+  .primary{background:var(--navy);color:#fff}
+  .ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .filters .full{grid-column:1/-1}
+  .item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;background:#fff}
+  .item .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:3px}
+  .item h3{margin:0;font-size:15px;font-weight:800;color:var(--navy)}
+  .badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#5c6f85;white-space:nowrap}
+  .badge.latest{background:#e3f4ea;color:var(--ok)}
+  .badge.type{background:#e8effa;color:#1c5aa6}
+  .badge.demo{background:#fff4dc;color:#8a5b00}
+  .item .meta{font-size:11.5px;color:var(--muted);margin:2px 0 6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .item .acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  .item .acts a,.item .acts button{font-size:11.5px;font-weight:700;border-radius:9px;padding:8px 6px;border:1px solid var(--line);background:#fbfcfe;color:var(--navy);text-decoration:none;cursor:pointer;font-family:inherit;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .acts .danger{color:var(--warn)}
+  .stats{display:flex;gap:8px;margin-bottom:10px}
+  .stat{flex:1;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center}
+  .stat b{display:block;font-size:19px;color:var(--navy)} .stat span{font-size:11px;color:var(--muted);font-weight:700}
+  .empty{text-align:center;color:var(--muted);font-size:13.5px;padding:22px 8px}
+  .hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}
+  .demoBar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff8e8;border:1px solid #f0dfb6;border-radius:11px;padding:9px 11px;margin-bottom:10px;font-size:12px;color:#7a5500;font-weight:700}
+  .demoBar button{border:1px solid #e6cf9c;background:#fff;color:#7a5500;border-radius:9px;padding:6px 10px;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .toast{position:fixed;bottom:96px;right:50%;transform:translateX(50%) translateY(20px);background:#101f2e;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:.22s;z-index:40;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+  nav.tabs{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -4px 18px rgba(16,31,46,.07)}
+  nav.tabs button{flex:1;background:none;border:0;font-size:11.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-family:inherit;cursor:pointer}
+  nav.tabs button .ic{font-size:19px;line-height:1}
+  nav.tabs button[aria-selected=true]{color:var(--navy)}
+  .foot{text-align:center;font-size:11px;color:var(--muted);margin:16px 0 8px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">
+  <div class="logo">م</div>
+  <div class="txt"><h1>المكتب</h1><p>كل تسليم ونسخه في مكان واحد — آخر نسخة دايمًا باينة</p></div>
+</div></div></header>
+
+<main class="wrap">
+  <section id="view-list">
+    <div class="card" style="margin-top:13px">
+      <h2>التسليمات</h2>
+      <div class="stats">
+        <div class="stat"><b id="stLatest">٠</b><span>شغل</span></div>
+        <div class="stat"><b id="stAll">٠</b><span>نسخة</span></div>
+        <div class="stat"><b id="stMonth">٠</b><span>الشهر ده</span></div>
+      </div>
+      <div class="filters">
+        <select id="fEntity"><option value="all">كل الجهات</option></select>
+        <select id="fType"><option value="all">كل الأنواع</option></select>
+        <input id="q" class="full" type="text" placeholder="بحث بالاسم أو اللينك…">
+      </div>
+      <div id="demoBar"></div>
+      <div id="list" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <section id="view-add" hidden>
+    <div class="card" style="margin-top:13px">
+      <h2 id="formTitle">تسليم جديد</h2>
+      <label for="iName">اسم الشغل</label><input id="iName" type="text" placeholder="مثال: كاروسيل حصاد ٢٠٢٦">
+      <label for="iEntity">الجهة</label>
+      <select id="iEntity">
+        <option>معهد إعداد القادة</option><option>قطاع الأنشطة الطلابية</option><option>جامعة العاصمة</option><option>شغل شخصي</option>
+      </select>
+      <label for="iType">النوع</label>
+      <select id="iType">
+        <option>خبر</option><option>كاروسيل</option><option>ريل</option><option>تصميم/بوستر</option><option>عرض تقديمي</option><option>تقرير</option><option>مقال</option><option>ترجمة</option><option>أخرى</option>
+      </select>
+      <label for="iUrl">لينك النسخة (كانفا / ملف / بوست)</label><input id="iUrl" type="url" placeholder="https://…">
+      <label for="iDate">تاريخ النشر</label><input id="iDate" type="date">
+      <label for="iStatus">الحالة</label>
+      <select id="iStatus"><option value="draft">مسودة</option><option value="sent">اتبعت للمراجعة</option><option value="published">اتنشر</option></select>
+      <div class="row"><button class="btn primary" id="btnSave">احفظ التسليم</button></div>
+      <div class="row" id="cancelRow" hidden><button class="btn ghost" id="btnCancel">إلغاء التعديل</button></div>
+      <p class="hint">لو حطيتي نفس الاسم تاني، بيتحفظ كنسخة جديدة، والنسخة الأحدث (بالتاريخ) بتتعلم «آخر نسخة» لوحدها. الأرقام العربي والإنجليزي والهمزات مش بتفرّق في المقارنة.</p>
+    </div>
+  </section>
+
+  <section id="view-settings" hidden>
+    <div class="card" style="margin-top:13px"><h2>النسخة الاحتياطية</h2>
+      <div class="row"><button class="btn ghost" id="btnExport">نزّل نسخة JSON</button><button class="btn ghost" id="btnImport">رجّع نسخة</button></div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <p class="hint">المكتب بيحفظ مكان الملف، مش الملف نفسه.</p>
+    </div>
+  </section>
+  <p class="foot">المكتب — بياناتك على موبايلك</p>
+</main>
+
+<div class="toast" id="toast"></div>
+<nav class="tabs">
+  <button data-view="list" aria-selected="true"><span class="ic">🗂️</span>المكتب</button>
+  <button data-view="add" aria-selected="false"><span class="ic">➕</span>تسليم جديد</button>
+  <button data-view="settings" aria-selected="false"><span class="ic">⚙️</span>الإعدادات</button>
+</nav>
+<script>
+(function(){
+  "use strict";
+  var KEY="maktab.v1";
+  var SEED={items:[
+    {id:"i1",demo:true,name:"كاروسيل حصاد ٢٠٢٦ — جامعة العاصمة",entity:"جامعة العاصمة",type:"كاروسيل",url:"https://www.canva.com/",status:"published",at:Date.now()-86400000},
+    {id:"i2",demo:true,name:"خبر معسكر إدارة المخلفات",entity:"معهد إعداد القادة",type:"خبر",url:"https://www.facebook.com/share/p/18ooiqmnEk/",status:"published",at:Date.now()-3*86400000},
+    {id:"i3",demo:true,name:"كاروسيل حصاد ٢٠٢٦ — جامعة العاصمة",entity:"جامعة العاصمة",type:"كاروسيل",url:"https://www.canva.com/",status:"sent",at:Date.now()-5*86400000}
+  ]};
+  var state=load();
+  var editingId=null;
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function load(){
+    try{
+      var r=localStorage.getItem(KEY);
+      if(r){var s=JSON.parse(r);if(!s.items)s.items=[];
+        s.items.forEach(function(it){if(it.id==="i1"||it.id==="i2"||it.id==="i3")it.demo=true;});
+        return s;}
+      return clone(SEED);
+    }catch(e){return clone(SEED);}
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast("مش قادر أحفظ");}}
+  function $(id){return document.getElementById(id);}
+  function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove("show");},2200);}
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function pad(n){return n<10?"0"+n:""+n;}
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(v){return String(v).replace(/[0-9]/g,function(d){return AR[+d];});}
+  function todayISO(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function dayOf(it){
+    if(it.date&&/^\d{4}-\d{2}-\d{2}$/.test(it.date))return it.date;
+    var d=new Date(it.at||Date.now());
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+  function tsOf(it){var t=Date.parse(dayOf(it)+"T12:00:00");return isNaN(t)?(it.at||0):t;}
+  function fmt(it){var p=dayOf(it).split("-");return ar(p[2]+"/"+p[1]+"/"+p[0]);}
+  function keyOf(n){
+    return String(n||"")
+      .replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+      .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+      .replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627")
+      .replace(/\u0649/g,"\u064A")
+      .replace(/\u0629/g,"\u0647")
+      .replace(/[\u064B-\u0652\u0670\u0640\u200C\u200D]/g,"")
+      .replace(/[\u066B\u066C]/g,".")
+      .replace(/\s+/g," ")
+      .trim()
+      .toLowerCase();
+  }
+  function better(a,b){ if(!b)return true; var ta=tsOf(a),tb=tsOf(b); if(ta!==tb)return ta>tb; return (a.at||0)>=(b.at||0); }
+  function latestIds(){
+    var map={},out={};
+    state.items.forEach(function(it){var k=keyOf(it.name);if(better(it,map[k]))map[k]=it;});
+    Object.keys(map).forEach(function(k){out[map[k].id]=1;});
+    return out;
+  }
+  function statusLabel(s){return s==="published"?"اتنشر":(s==="sent"?"مراجعة":"مسودة");}
+  var CYCLE=["draft","sent","published"];
+  function nextStatus(s){var i=CYCLE.indexOf(s);if(i<0)i=0;return CYCLE[(i+1)%CYCLE.length];}
+  function nextLabel(s){var n=nextStatus(s);return n==="sent"?"علّمها مراجعة":(n==="published"?"علّمها اتنشرت":"رجّعها مسودة");}
+  function renderFilters(){
+    var fe=$("fEntity"),ft=$("fType");
+    var ke=fe.value||"all",kt=ft.value||"all";
+    var ents=[],typs=[];
+    state.items.forEach(function(i){if(ents.indexOf(i.entity)<0)ents.push(i.entity);if(typs.indexOf(i.type)<0)typs.push(i.type);});
+    fe.innerHTML='<option value="all">كل الجهات</option>';ents.forEach(function(e){var o=document.createElement("option");o.value=e;o.textContent=e;fe.appendChild(o);});
+    ft.innerHTML='<option value="all">كل الأنواع</option>';typs.forEach(function(t){var o=document.createElement("option");o.value=t;o.textContent=t;ft.appendChild(o);});
+    fe.value=ents.indexOf(ke)>=0?ke:"all";ft.value=typs.indexOf(kt)>=0?kt:"all";
+  }
+  var ui={q:""};
+  function filtered(){
+    var q=keyOf(ui.q);
+    var fe=$("fEntity").value,ft=$("fType").value;
+    return state.items.filter(function(i){
+      if(fe!=="all"&&i.entity!==fe)return false;
+      if(ft!=="all"&&i.type!==ft)return false;
+      if(!q)return true;
+      return keyOf(i.name).indexOf(q)>=0||keyOf(i.url).indexOf(q)>=0||keyOf(i.entity).indexOf(q)>=0;
+    }).sort(function(a,b){var d=tsOf(b)-tsOf(a);return d!==0?d:((b.at||0)-(a.at||0));});
+  }
+  function renderDemoBar(){
+    var n=state.items.filter(function(i){return i.demo;}).length;
+    var box=$("demoBar");
+    if(!n){box.innerHTML="";return;}
+    var msg=n===1?'تسليم واحد مثال — امسحيه وابدأي بشغلك':ar(n)+' تسليمات أمثلة — امسحيهم وابدأي بشغلك';
+    box.innerHTML='<div class="demoBar"><span>'+msg+'</span><button id="btnClearDemo">شيل الأمثلة</button></div>';
+    $("btnClearDemo").onclick=function(){
+      if(!confirm("تشيل التسليمات الأمثلة؟"))return;
+      state.items=state.items.filter(function(i){return !i.demo;});
+      save();renderFilters();render();toast("اتشالوا ✓");
+    };
+  }
+  function render(){
+    var latest=latestIds();
+    $("stAll").textContent=ar(state.items.length);
+    /* stLatest = عدد الشغل المختلف (اسم واحد = شغل واحد)، stAll = عدد النسخ */
+    var mk=todayISO().slice(0,7);
+    $("stMonth").textContent=ar(state.items.filter(function(i){return dayOf(i).slice(0,7)===mk;}).length);
+    $("stLatest").textContent=ar(Object.keys(latest).length);
+    renderDemoBar();
+    var list=filtered(),box=$("list");
+    if(!list.length){box.innerHTML='<div class="empty">مفيش تسليم مطابق. ضيفي أول واحد من «تسليم جديد».</div>';return;}
+    box.innerHTML="";
+    list.forEach(function(i){
+      var d=document.createElement("div");d.className="item";
+      var isLatest=latest[i.id];
+      d.innerHTML='<div class="top"><h3>'+esc(i.name)+'</h3>'+
+        (isLatest?'<span class="badge latest">آخر نسخة</span>':'<span class="badge">نسخة قديمة</span>')+'</div>'+
+        '<div class="meta">'+(i.demo?'<span class="badge demo">مثال</span>':'')+'<span class="badge type">'+esc(i.type)+'</span><span>'+esc(i.entity)+' · '+fmt(i)+' · '+statusLabel(i.status)+'</span></div>'+
+        '<div class="acts">'+(i.url?'<a href="'+esc(i.url)+'" target="_blank" rel="noopener">افتح النسخة</a>':'')+
+        (i.url?'<button data-copy="'+i.id+'">انسخ اللينك</button>':'')+
+        '<button data-edit="'+i.id+'">عدّل</button>'+
+        '<button data-status="'+i.id+'">'+nextLabel(i.status)+'</button>'+
+        '<button data-del="'+i.id+'" class="danger">امسح</button></div>';
+      box.appendChild(d);
+    });
+    box.querySelectorAll("[data-copy]").forEach(function(b){b.onclick=function(){var it=byId(b.getAttribute("data-copy"));copy(it.url);};});
+    box.querySelectorAll("[data-status]").forEach(function(b){b.onclick=function(){var it=byId(b.getAttribute("data-status"));it.status=nextStatus(it.status);save();render();};});
+    box.querySelectorAll("[data-edit]").forEach(function(b){b.onclick=function(){startEdit(b.getAttribute("data-edit"));};});
+    box.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){if(!confirm("تمسح التسليم ده؟"))return;state.items=state.items.filter(function(x){return x.id!==b.getAttribute("data-del");});save();render();renderFilters();};});
+  }
+  function byId(id){return state.items.filter(function(x){return x.id===id;})[0];}
+  function copy(t){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("اتنسخ ✓");},function(){toast("مش قادر أنسخ");});return;}
+    var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("اتنسخ ✓");}catch(e){toast("مش قادر أنسخ");}document.body.removeChild(ta);
+  }
+  function resetForm(){
+    editingId=null;
+    $("iName").value="";$("iUrl").value="";
+    $("iEntity").selectedIndex=0;$("iType").selectedIndex=0;$("iStatus").value="draft";
+    $("iDate").value=todayISO();
+    $("formTitle").textContent="تسليم جديد";
+    $("btnSave").textContent="احفظ التسليم";
+    $("cancelRow").hidden=true;
+  }
+  function startEdit(id){
+    var it=byId(id);if(!it)return;
+    editingId=id;
+    $("iName").value=it.name||"";
+    $("iUrl").value=it.url||"";
+    var e=$("iEntity");if(!Array.prototype.some.call(e.options,function(o){return o.value===it.entity;})){var o1=document.createElement("option");o1.textContent=it.entity;e.appendChild(o1);}e.value=it.entity;
+    var t=$("iType");if(!Array.prototype.some.call(t.options,function(o){return o.value===it.type;})){var o2=document.createElement("option");o2.textContent=it.type;t.appendChild(o2);}t.value=it.type;
+    $("iDate").value=dayOf(it);
+    $("iStatus").value=it.status||"draft";
+    $("formTitle").textContent="تعديل التسليم";
+    $("btnSave").textContent="احفظ التعديل";
+    $("cancelRow").hidden=false;
+    show("add");
+  }
+  function show(v){
+    ["list","add","settings"].forEach(function(x){$("view-"+x).hidden=(x!==v);});
+    document.querySelectorAll("nav.tabs button").forEach(function(b){b.setAttribute("aria-selected",String(b.getAttribute("data-view")===v));});
+    if(v==="list"){renderFilters();render();}
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){if(b.getAttribute("data-view")==="add"&&!editingId)resetForm();show(b.getAttribute("data-view"));};});
+  $("btnSave").onclick=function(){
+    var n=$("iName").value.trim();if(!n){toast("اكتبي اسم الشغل");return;}
+    var d=$("iDate").value||todayISO();
+    if(editingId){
+      var it=byId(editingId);
+      if(it){it.name=n;it.entity=$("iEntity").value;it.type=$("iType").value;it.url=$("iUrl").value.trim();it.date=d;it.status=$("iStatus").value;}
+      editingId=null;save();resetForm();show("list");toast("اتعدّل ✓");return;
+    }
+    state.items.unshift({id:"i"+Date.now(),name:n,entity:$("iEntity").value,type:$("iType").value,url:$("iUrl").value.trim(),status:$("iStatus").value,date:d,at:Date.now()});
+    save();resetForm();show("list");toast("اتحفظ ✓");
+  };
+  $("btnCancel").onclick=function(){resetForm();show("list");};
+  $("q").addEventListener("input",function(){ui.q=this.value;render();});
+  $("fEntity").addEventListener("change",render);
+  $("fType").addEventListener("change",render);
+  $("btnExport").onclick=function(){var b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="maktab-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(a.href);toast("نزلت ✓");};
+  $("btnImport").onclick=function(){$("importFile").click();};
+  $("importFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var s=JSON.parse(r.result);if(!s.items)throw 0;state=s;save();renderFilters();render();toast("رجعت ✓");}catch(x){toast("الملف مش نسخة صحيحة");}};r.readAsText(f);};
+  resetForm();
+  renderFilters();render();
+  var SW_VER="maktab-v3";
+  if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js?v="+SW_VER).catch(function(){});}catch(e){}}
+})();
+</script>
+</body>
+</html>
